@@ -182,8 +182,6 @@ foreach ($files as $filename)
 					
 				$output = dump_triples($triples);			
 				echo $output . "\n";
-
-
 			}
 		}
 	}

@@ -1,6 +1,6 @@
 <?php
 
-// Take a look at institutions to get a sense of what it contains
+// Take a look at collections to get a sense of what it contains
 
 $basedir = 'collection';
 

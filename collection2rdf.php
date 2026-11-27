@@ -39,6 +39,11 @@ foreach ($files as $filename)
 					$doc->alternateName[] = $code->code;
 				}
 				
+				if (isset($hit->description))
+				{
+					$doc->description = $hit->description;
+				}				
+				
 				// types (huh?)
 				$doc->type = ['Collection'];
 				
@@ -50,6 +55,13 @@ foreach ($files as $filename)
 						case 'ROR':
 						case 'WIKIDATA':
 							$doc->sameAs[] = $identifier->identifier;
+							break;
+							
+						case 'NCBI_BIOCOLLECTION':
+							// these do not seem to bear any relation to the actual NCBI values!
+							// the NCBI link looks like https://ncbi.nlm.nih.gov/biocollections/536
+							// see https://ftp.ncbi.nih.gov/pub/taxonomy/biocollections/ for data dumps
+							// looks like a complete mess...
 							break;
 							
 						// ignore for now			
@@ -88,6 +100,14 @@ foreach ($files as $filename)
 					$triples[] = [$s, $p, $o];
 				}
 				
+				if (isset($doc->description))
+				{
+					$s = $doc->id;
+					$p = 'https://schema.org/description';
+					$o = '"' . nice_literal($doc->description) . '"';
+					$triples[] = [$s, $p, $o];
+				}				
+				
 				if (isset($doc->isPartOf))
 				{
 					$s = $doc->id;
@@ -97,8 +117,7 @@ foreach ($files as $filename)
 				}
 	
 				$output = dump_triples($triples);			
-				echo $output . "\n";
-				
+				echo $output . "\n";				
 			}
 		}
 	}
